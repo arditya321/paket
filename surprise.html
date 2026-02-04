@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise 💝</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+.box{
+  background:rgba(255,255,255,0.15);
+  padding:40px 30px;
+  border-radius:30px;
+  backdrop-filter:blur(10px);
+  max-width:320px;
+  animation:fadeIn 1.5s ease;
+}
+
+h1{
+  margin-bottom:15px;
+}
+
+p{
+  margin-top:15px;
+  font-size:1.05rem;
+  line-height:1.6;
+  display:none;
+}
+
+.tap{
+  margin-top:20px;
+  font-size:0.9rem;
+  opacity:0.8;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>💝 Surprise</h1>
+
+  <p class="msg">Terima kasih sudah hadir dalam hidup ini 🤍</p>
+  <p class="msg">Aku mengartikan kamu Seperti tanda titik, kamu mengakhiri perjalananku bukan karena lelah, tapi karena sudah menemukan tujuan.</p>
+  <p class="msg">Semoga kita bisa terus saling memilih, setiap hari 💖</p>
+  <p class="msg">Ini kecil, tapi tulus. Dari hati 🤍</p>
+
+  <div class="tap" id="tapText">👆 Tap di mana saja</div>
+</div>
+
+<script>
+const messages = document.querySelectorAll(".msg");
+const tapText = document.getElementById("tapText");
+
+let index = 0;
+let started = false;
+
+const audio = new Audio("love.mp3");
+audio.loop = true;
+
+document.body.addEventListener("click", () => {
+
+  // Tap pertama → musik jalan
+  if(!started){
+    audio.play();
+    started = true;
+  }
+
+  // Tampilkan pesan satu-satu
+  if(index < messages.length){
+    messages[index].style.display = "block";
+    index++;
+
+    tapText.innerText = "👆 Tap lagi";
+  }else{
+    tapText.innerText = "💖 Terima kasih sudah membuka semuanya";
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  color:#333;
+}
+
+header{
+  text-align:center;
+  padding:70px 20px;
+  color:white;
+}
+
+header h1{
+  font-size:2.0rem;
+}
+
+header p{
+  margin-top:10px;
+  font-size:1.1rem;
+}
+
+section{
+  background:white;
+  margin:20px;
+  padding:30px;
+  border-radius:25px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.1);
+}
+
+h2{
+  text-align:center;
+  color:#ff6f91;
+  margin-bottom:20px;
+}
+
+/* Couple */
+.couple{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.card{
+  width:200px;
+  text-align:center;
+}
+
+.card img{
+  width:100%;
+  border-radius:50%;
+  border:5px solid #ff9a9e;
+}
+
+/* Countdown */
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  font-weight:600;
+}
+
+.time{
+  background:#ff9a9e;
+  color:white;
+  padding:15px;
+  border-radius:15px;
+  min-width:80px;
+}
+
+/* Gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:15px;
+}
+
+/* Music */
+.music{
+  text-align:center;
+}
+
+.music button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#ff6f91;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:30px;
+  color:white;
+  font-size:0.9rem;
+}
+@keyframes beat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤍 Our Love Story 🤍</h1>
+  <p>Sebuah cerita sederhana, tapi berarti</p>
+</header>
+
+<section>
+<h2>Tentang Kami 🫂</h2>
+<div class="couple">
+  <div class="card">
+    <img src="revano.jpg">
+    <h3>Revano Arditya</h3>
+  </div>
+  <div class="card">
+    <img src="nayyara.jpg">
+    <h3>Nayyara Naila</h3>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>🗓 Hitung Mundur Anniversary</h2>
+<div class="countdown">
+  <div class="time"><span id="days">0</span><br>Hari</div>
+  <div class="time"><span id="hours">0</span><br>Jam</div>
+  <div class="time"><span id="minutes">0</span><br>Menit</div>
+  <div class="time"><span id="seconds">0</span><br>Detik</div>
+</div>
+</section>
+
+<section>
+<h2>📖 Cerita Singkat</h2>
+<p style="text-align:center">
+Kami bertemu tanpa rencana, namun berjalan dengan tujuan.
+Setiap hari adalah halaman baru yang ingin terus kami tulis bersama 🤍
+</p>
+</section>
+
+<section>
+<h2>📸 Galeri Kenangan</h2>
+<div class="gallery">
+  <img src="foto.jpg">
+  <img src="foto1.jpg">
+  <img src="foto2.jpg">
+  <img src="foto4.jpg">
+</div>
+</section>
+
+<section class="music">
+<h2>🎵 Lagu Untukmu</h2>
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+  <div id="musicIcon" style="font-size:2rem;display:none;animation:beat 1s infinite;">
+    🎶
+  </div>
+
+  <audio id="song" loop>
+    <source src="love.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn" onclick="toggleMusic()">▶️ Play</button>
+
+  <input type="range" min="0" max="1" step="0.01" value="1"
+    oninput="setVolume(this.value)"
+    style="width:200px;">
+
+  <small>Nothing's Going to Change My Love For You</small>
+</div>
+</section>
+
+<section>
+<h2>💌 Pesan</h2>
+<p style="text-align:center">
+Semoga bukan hanya hari ini,
+tapi seterusnya kita saling memilih 🌸
+</p>
+</section>
+
+<footer>
+Dibuat dengan cinta | 2026
+</footer>
+
+<script>
+// Countdown
+const targetDate = new Date("2027-01-01").getTime();
+
+setInterval(()=>{
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  const d = Math.floor(diff / (1000*60*60*24));
+  const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m = Math.floor((diff%(1000*60*60))/(1000*60));
+  const s = Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("days").innerText = d;
+  document.getElementById("hours").innerText = h;
+  document.getElementById("minutes").innerText = m;
+  document.getElementById("seconds").innerText = s;
+},1000);
+
+// MUSIC TOGGLE + RESET
+const song = document.getElementById("song");
+const musicBtn = document.getElementById("musicBtn");
+const musicIcon = document.getElementById("musicIcon");
+
+let isPlaying = false;
+
+function toggleMusic(){
+  if(!isPlaying){
+    song.currentTime = 0;
+    song.play();
+    musicBtn.innerText = "⏸ Pause";
+    musicIcon.style.display = "block";
+    isPlaying = true;
+  }else{
+    song.pause();
+    song.currentTime = 0;
+    musicBtn.innerText = "▶️ Play";
+    musicIcon.style.display = "none";
+    isPlaying = false;
+  }
+}
+
+function setVolume(val){
+  song.volume = val;
+}
+</script>
+
+<section style="text-align:center;">
+  <h2>🎁 Ada Sesuatu Untukmu</h2>
+  <p>Klik tombol di bawah ini yaa 🤍</p>
+  <a href="surprise.html" style="
+    display:inline-block;
+    margin-top:15px;
+    padding:15px 30px;
+    background:#ff6f91;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+  ">
+    Buka Surprise 💝
+  </a>
+</section>
+
+</body>
+</html>
